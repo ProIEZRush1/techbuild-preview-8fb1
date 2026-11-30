@@ -768,6 +768,100 @@ demos = hero(
 page("demos.html", "Demos & Work | TechBuild.ai",
      "DoorWhiz, the DFH lead-time dashboard and a volunteer assistance network built and supported by the TechBuild.ai team.", demos)
 
+# ---------------------------------------------------------------- Option: simple home
+simple = f"""<!-- HERO -->
+<section class="hero">
+  <div class="wrap herogrid solo">
+    <div>
+      <p class="eyebrow">Practical AI. Real business impact.</p>
+      <h1>AI built around your business. <em>Not the other way around.</em></h1>
+      <p class="lead">We build AI agents, automations and custom software for the work that slows your team down, then stay on to support it. Anything that commits your business waits for your OK.</p>
+      <div class="actions">
+        <a href="{CAL}" class="btn" data-cal target="_blank" rel="noopener">Book a 30-minute workflow call</a>
+        <a href="#work" class="btn out">See it working &#8599;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="section" id="who">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><p class="kicker">Who we work with</p><h2>Pick the one <em>that sounds like you.</em></h2></div>
+      <p>Same team, same approach: start with one workflow and make it work.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Construction &amp; industry</h3>
+        <p>Specialty contractors, distributors and manufacturers: takeoffs, quotes, orders, lead times and data spread across PDFs and spreadsheets.</p>
+        {links([("industries.html#contractors", "Construction &amp; industry &#8594;")])}
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Small businesses</h3>
+        <p>Calls and WhatsApp answered 24/7, orders and bookings organized in one place, without an IT department.</p>
+        {links([("industries.html#small-business", "Small businesses &#8594;")])}
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Nonprofits</h3>
+        <p>Volunteers, requests and donors in one place, for a small team doing a lot.</p>
+        {links([("industries.html#organizations", "Nonprofits &#8594;")])}
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SEE IT WORKING -->
+<section class="section tint" id="work">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div><p class="kicker">See it working</p><h2>Live today. <em>Not mockups.</em></h2></div>
+      <p>In many industries people don&rsquo;t believe what AI can do until they see it. So we show you first.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="num">Live agent &middot; Division 08</span>
+        <h3>DoorWhiz</h3>
+        <p>Turns door and hardware schedules into a structured Excel takeoff, asks for clarification where needed and flags open items for review.</p>
+        <div class="links"><a href="https://dfh-takeoff-production.up.railway.app/" target="_blank" rel="noopener">Explore DoorWhiz &#8599;</a></div>
+      </article>
+      <article class="card">
+        <span class="num">Dashboard &middot; DFH</span>
+        <h3>Lead-time dashboard</h3>
+        <p>Manufacturer lead times for doors, frames and hardware in one place, so purchasing and project teams stop searching source by source.</p>
+        <div class="links"><a href="https://dfh-dashboard.vercel.app/" target="_blank" rel="noopener">Explore the dashboard &#8599;</a></div>
+      </article>
+      <article class="card">
+        <span class="num">App &middot; WhatsApp &middot; AI phone line</span>
+        <h3>Volunteer assistance network</h3>
+        <p>Requests come in by app, WhatsApp or phone and reach the right volunteer, with a live map and one dashboard for the team.</p>
+        <div class="stats"><div class="stat"><b>600+</b><span>people registered</span></div><div class="stat"><b>135</b><span>assists in two months</span></div><div class="stat"><b>43</b><span>calls handled start to finish</span></div></div>
+        {links([("demos.html#work", "See the case &#8594;")])}
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="kicker">How we work</p>
+    <h2>One workflow at a time.</h2>
+    <ol class="steps">
+      <li class="step"><b>01</b><h3>Start with one task</h3><p>You tell us what slows your team down. We learn how it&rsquo;s done today.</p></li>
+      <li class="step"><b>02</b><h3>See it working early</h3><p>We show you a working version before anything else, so you judge it on real cases.</p></li>
+      <li class="step"><b>03</b><h3>Supported from day one</h3><p>We launch it, train your team and keep improving it. Add the next workflow when you&rsquo;re ready.</p></li>
+    </ol>
+  </div>
+</section>
+""" + cta()
+
+page("home-simple.html", "TechBuild.ai | Practical AI. Real business impact.",
+     "AI agents, automations and custom software for construction and industry, small businesses and nonprofits.", simple)
+
 # ---------------------------------------------------------------- index (preview only)
 items = {
     "ready-made-systems.html": "AI Receptionist and WhatsApp orders and bookings, set up for each business.",
@@ -794,10 +888,14 @@ index_body = f"""<section class="hero" style="padding-bottom:40px">
   <div class="wrap">
     <div class="index-list">
 {idx_items}
+      <a class="index-item" href="home-simple.html" data-page>
+        <div><span class="num">Option / Home</span><h3>Simple home page (option)</h3><p>A short, simple home: what we do, three doors (construction &amp; industry, small businesses, nonprofits), live work and the 30-minute call.</p></div>
+        <span class="arr">&#8594;</span>
+      </a>
     </div>
   </div>
 </section>
 """
 html = head("New pages preview | TechBuild.ai", "Preview of the new TechBuild.ai pages.") + header("index.html") + "<main>\n" + index_body + "</main>\n" + footer() + SCRIPT + "</body>\n</html>\n"
 (ROOT / "index.html").write_text(html)
-print("built", [p[0] for p in PAGES] + ["index.html"])
+print("built", [p[0] for p in PAGES] + ["home-simple.html", "index.html"])
