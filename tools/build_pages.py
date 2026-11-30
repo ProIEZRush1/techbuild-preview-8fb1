@@ -398,7 +398,7 @@ ready = hero(
       <div><p class="kicker">Ready-made systems</p><h2>Systems already in production, <em>ready to set up for you.</em></h2></div>
       <p>Each one is adapted to your business and supported by the same team. See it working before you decide.</p>
     </div>
-    <div class="cards">
+    <div class="cards two">
       <article class="card">
         <span class="num">01 / Live demo available</span>
         <h3>AI Receptionist</h3>
@@ -412,13 +412,6 @@ ready = hero(
         <p class="for">For bakeries, food, florists and any service that works by appointment.</p>
         <p>Your customers order or book on WhatsApp, the way they already talk to you. Every order and appointment lands organized in one place instead of getting lost in chats.</p>
         {checks(["Orders and appointments over WhatsApp", "Everything organized in one place", "Works on the WhatsApp your customers already use"])}
-      </article>
-      <article class="card">
-        <span class="num">03 / Saves hours on hold</span>
-        <h3>AI Call Agent</h3>
-        <p class="for">For offices, accountants, property managers and anyone with routine calls to make.</p>
-        <p>Tell it what needs to be done and with what details. It calls the company, navigates the phone menu, waits on hold and talks to the agent for you.</p>
-        {checks(["You get the summary, the reference number and the recording", "If the agent asks for something you didn&rsquo;t provide, it asks you live instead of guessing", "Appointments, cancellations, follow-ups on claims and reports"])}
       </article>
     </div>
     <p class="note">Plans depend on your volume and setup. We send a short written proposal after the demo.</p>
@@ -440,7 +433,7 @@ ready = hero(
 """ + cta("Want to hear it answer your calls?", "Book a 30-minute workflow call and we&rsquo;ll show you the system that fits your business, working live.")
 
 page("ready-made-systems.html", "Ready-made Systems | TechBuild.ai",
-     "Ready-made systems already in production: AI Receptionist, WhatsApp orders and bookings and an AI call agent, set up for your business by TechBuild.ai.", ready)
+     "Ready-made systems already in production: AI Receptionist and WhatsApp orders and bookings, set up for your business by TechBuild.ai.", ready)
 
 # ---------------------------------------------------------------- 2. AI assistant
 ai_visual = f"""    <div class="workflow-visual" aria-hidden="true">
@@ -793,7 +786,7 @@ page("demos.html", "Demos & Work | TechBuild.ai",
 
 # ---------------------------------------------------------------- index (preview only)
 items = {
-    "ready-made-systems.html": "AI Receptionist, WhatsApp orders and bookings and the AI call agent, set up for each business.",
+    "ready-made-systems.html": "AI Receptionist and WhatsApp orders and bookings, set up for each business.",
     "ai-assistant.html": "The 24/7 assistant that answers customers and sends anything that commits the business for approval.",
     "custom-systems.html": "Custom platforms, portals, apps, payments and automations, plus why and how to modernize.",
     "industries.html": "Specialty contractors, distributors, manufacturers, communities and organizations, and small businesses.",
