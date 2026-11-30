@@ -389,7 +389,7 @@ ready_visual = wf("AI Receptionist in action", [
 ready = hero(
     "Ready-made systems",
     "Proven systems. <em>Set up for your business.</em>",
-    "No need to start from zero. These systems already run in production for real businesses. We set them up with your name, your data and your rules, connect them to your phone line or WhatsApp, and support them with the same team.",
+    "No need to start from zero. These systems already run in production for real businesses, so small businesses and nonprofits get proven tools without a custom build. We set them up with your name, your data and your rules, connect them to your phone line or WhatsApp, and support them with the same team.",
     ready_visual, ("#systems", "See the systems")) + f"""
 <!-- SYSTEMS -->
 <section class="section" id="systems">
@@ -402,7 +402,7 @@ ready = hero(
       <article class="card">
         <span class="num">01 / Live demo available</span>
         <h3>AI Receptionist</h3>
-        <p class="for">For businesses that miss calls: offices, services, real estate, clinics.</p>
+        <p class="for">For small businesses and nonprofits that miss calls: offices, services, real estate, clinics, community organizations.</p>
         <p>A phone line and WhatsApp number that answers with a natural voice, in English and Spanish. It answers questions, books appointments, takes messages and transfers the call to your team when needed.</p>
         {checks(["Answers 24/7, several calls at once, never a busy signal", "Books into your calendar", "A summary of every call: who called, what they needed, what was agreed", "Doesn&rsquo;t make things up: if it doesn&rsquo;t know, it takes a message"])}
       </article>
@@ -447,7 +447,7 @@ ai_visual = f"""    <div class="workflow-visual" aria-hidden="true">
 ai = hero(
     "AI assistant 24/7",
     "An assistant that answers 24/7. <em>And knows when to ask you.</em>",
-    "Customers send changes and questions at 1 AM. The assistant answers the simple things right away and sends anything that commits your business to your phone for approval.",
+    "Customers send changes and questions at 1 AM. The assistant answers the simple things right away and sends anything that commits your business to your phone for approval. For a contractor, a small business or a nonprofit with a small team.",
     ai_visual) + f"""
 <!-- HOW IT WORKS -->
 <section class="section" id="more">
@@ -512,7 +512,7 @@ custom_visual = wf("Custom system in action", [
 custom = hero(
     "Custom systems &amp; automations",
     "When the spreadsheet, or the old system, <em>can&rsquo;t keep up.</em>",
-    "We start with the process that costs you the most today and build around how your team really works: platforms, portals, apps and the automations that connect them. Then we grow it one module at a time.",
+    "We start with the process that costs you the most today and build around how your team really works: platforms, portals, apps and the automations that connect them. Then we grow it one module at a time, whether you&rsquo;re a manufacturer, a small business or a nonprofit.",
     custom_visual, ("#build", "What we build")) + f"""
 <!-- WHAT WE BUILD -->
 <section class="section" id="build">
@@ -591,7 +591,7 @@ ind_visual = """    <div class="chips" aria-label="Industries">
       <a class="chip" href="#contractors"><small>01</small>Specialty contractors &amp; trades<span>&#8594;</span></a>
       <a class="chip" href="#distributors"><small>02</small>Distributors<span>&#8594;</span></a>
       <a class="chip" href="#manufacturers"><small>03</small>Manufacturers<span>&#8594;</span></a>
-      <a class="chip" href="#organizations"><small>04</small>Communities &amp; organizations<span>&#8594;</span></a>
+      <a class="chip" href="#organizations"><small>04</small>Nonprofits &amp; community organizations<span>&#8594;</span></a>
       <a class="chip" href="#small-business"><small>05</small>Small businesses<span>&#8594;</span></a>
     </div>"""
 
@@ -602,8 +602,8 @@ def links(items):
 
 ind = hero(
     "Industries",
-    "Built for the people who build. <em>And the teams that keep things running.</em>",
-    "Purpose-built AI and software for the teams moving products, projects and operations forward, from specialty contractors to community organizations and the small businesses around them.",
+    "Built for the people who build. <em>And for small businesses and nonprofits too.</em>",
+    "Purpose-built AI and software for the teams moving products, projects and operations forward: specialty contractors, distributors and manufacturers, plus the small businesses and nonprofit organizations that need the same tools without a big IT team.",
     ind_visual, ("#more", "Find your industry")) + f"""
 <!-- INDUSTRIES -->
 <section class="section" id="more">
@@ -635,16 +635,16 @@ ind = hero(
         {links([("custom-systems.html", "Custom systems &amp; automations")])}
       </article>
       <article class="audiencecard" id="organizations">
-        <span class="audiencetag">04 / Organizations</span>
-        <h3>Communities &amp; organizations</h3>
-        <p>Members, donations, campaigns and volunteers managed by hand between lists, chats and calls.</p>
-        {checks(["Member programs with recurring billing and renewal links", "Phone and online campaigns with their own portal", "Volunteer coordination with an app, WhatsApp and an AI phone line"])}
-        {links([("demos.html", "See the work"), ("custom-systems.html", "Custom systems")])}
+        <span class="audiencetag">04 / Nonprofits</span>
+        <h3>Nonprofits &amp; community organizations</h3>
+        <p>Volunteers, requests, donors and members managed by hand between lists, chats and calls, by a small team doing a lot.</p>
+        {checks(["Volunteer coordination with an app, WhatsApp and an AI phone line", "Requests answered 24/7 and routed to the right person", "Donors, members and recurring giving in one place, without spreadsheets"])}
+        {links([("demos.html#work", "See the volunteer network"), ("custom-systems.html", "Custom systems")])}
       </article>
       <article class="audiencecard" id="small-business">
         <span class="audiencetag">05 / Small business</span>
         <h3>Small businesses</h3>
-        <p>Missed calls, orders lost in chats and bookings handled one message at a time.</p>
+        <p>Missed calls, orders lost in chats and bookings handled one message at a time. You don&rsquo;t need an IT department to fix it.</p>
         {checks(["Calls answered 24/7 with a summary of every call", "Orders and bookings over WhatsApp, organized in one place", "Ready-made systems adapted to your business"])}
         {links([("ready-made-systems.html", "Ready-made systems"), ("ai-assistant.html", "AI assistant 24/7")])}
       </article>
@@ -678,30 +678,14 @@ ind = hero(
 """ + cta()
 
 page("industries.html", "Industries | TechBuild.ai",
-     "AI and software for specialty contractors, distributors, manufacturers, community organizations and small businesses.", ind)
+     "AI and software for specialty contractors, distributors, manufacturers, small businesses and nonprofit organizations.", ind)
 
 # ---------------------------------------------------------------- 5. Demos & work
 cases = [
-    ("Legacy migration", "Phone donation platform",
-     "Before: donation campaigns by phone ran on an older system that was hard to maintain and had no panel of its own.",
-     "Built: a multi-organization phone platform with a web portal for campaigns, call flows, audio, numbers and user roles, plus an importer for the old system.",
-     [("1 step", "to migrate a full organization"), ("4 + 4", "campaigns and call flows moved"), ("21", "audio files, nothing rebuilt by hand")]),
     ("AI phone line · App · WhatsApp", "Volunteer roadside assistance network",
      "Before: volunteers for flat tires, batteries, lockouts and fuel were coordinated by hand over chats and calls.",
      "Built: an app for requesters and volunteers with a live map, a WhatsApp assistant and an AI phone line that create requests on their own, and a control panel with alerts.",
      [("600+", "people registered"), ("135", "assists completed in two months"), ("43", "calls handled start to finish")]),
-    ("Recurring billing · WhatsApp bot", "Member program with monthly billing",
-     "Before: over 1,200 monthly-billed memberships were managed by hand between the payment processor and a spreadsheet.",
-     "Built: a platform for members, merchants and staff with recurring billing, renewal and card-update links, and a WhatsApp bot for statements and payments.",
-     [("1,115", "memberships current, visible at a glance"), ("214", "expiration dates corrected automatically"), ("1 link", "to recover a declined card")]),
-    ("Online payments · Multi-organizer", "Online raffle platform",
-     "Before: raffles were sold by hand over chat and bank transfer, tracked in lists, with no way to verify numbers.",
-     "Built: a page per raffle, online card payments, seller links, a panel per organizer and automatic draws that notify participants.",
-     [("21", "organizers"), ("248", "tickets paid online"), ("~200", "registered buyers")]),
-    ("iOS and Android app", "Community directory app",
-     "Before: a community looked for local businesses, services and events across scattered WhatsApp groups.",
-     "Built: an iOS and Android app with an admin panel: business directory, marketplace, promotions and listings by area.",
-     [("330", "businesses listed"), ("243", "registered users"), ("~145", "downloads")]),
 ]
 case_html = "\n".join(f"""      <article class="card">
         <span class="num">{lab}</span>
@@ -714,7 +698,7 @@ case_html = "\n".join(f"""      <article class="card">
 demos = hero(
     "Demos &amp; work",
     "See it working. <em>Before you decide.</em>",
-    "In many industries people don&rsquo;t believe what AI can do until they see it. So we show you first: tools we built that are live today, and systems our team runs every day for real users.",
+    "In many industries people don&rsquo;t believe what AI can do until they see it. So we show you first: tools we built that are live today, and a system our team runs every day for real users.",
     "", ("#doorwhiz", "Explore our agents")) + f"""
 <!-- DOORWHIZ -->
 <section class="section showcase" id="doorwhiz">
@@ -766,9 +750,9 @@ demos = hero(
   <div class="wrap">
     <div class="sectionhead">
       <div><p class="kicker">More work from the team</p><h2>Systems already working <em>today.</em></h2></div>
-      <p>Not mockups: real systems in production, with real users, that our team built and supports every day. Client names are kept private.</p>
+      <p>Not mockups: a real system in production, with real users, that our team built and supports every day. Client names are kept private.</p>
     </div>
-    <div class="cards">
+    <div class="cards two">
 {case_html}
       <article class="card" style="justify-content:center">
         <span class="num">Your case</span>
@@ -782,15 +766,15 @@ demos = hero(
 """ + cta()
 
 page("demos.html", "Demos & Work | TechBuild.ai",
-     "DoorWhiz, the DFH lead-time dashboard and more systems built and supported by the TechBuild.ai team.", demos)
+     "DoorWhiz, the DFH lead-time dashboard and a volunteer assistance network built and supported by the TechBuild.ai team.", demos)
 
 # ---------------------------------------------------------------- index (preview only)
 items = {
     "ready-made-systems.html": "AI Receptionist and WhatsApp orders and bookings, set up for each business.",
     "ai-assistant.html": "The 24/7 assistant that answers customers and sends anything that commits the business for approval.",
     "custom-systems.html": "Custom platforms, portals, apps, payments and automations, plus why and how to modernize.",
-    "industries.html": "Specialty contractors, distributors, manufacturers, communities and organizations, and small businesses.",
-    "demos.html": "DoorWhiz and the DFH lead-time dashboard, plus systems the team runs today (no client names).",
+    "industries.html": "Specialty contractors, distributors, manufacturers, small businesses and nonprofits.",
+    "demos.html": "DoorWhiz and the DFH lead-time dashboard, plus a volunteer assistance network the team runs today (no client names).",
 }
 idx_items = "\n".join(f"""      <a class="index-item" href="{f}" data-page>
         <div><span class="num">{i + 1:02d} / {label}</span><h3>{title}</h3><p>{items[f]}</p></div>
