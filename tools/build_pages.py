@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the TechBuild.ai add-on pages. Each output page is self-contained
+"""Builds the Techbuild.ai add-on pages. Each output page is self-contained
 (inline CSS + small inline script) so it can be pasted into a site builder.
 Run: python3 tools/build_pages.py  (from the repo root)"""
 from pathlib import Path
@@ -227,7 +227,7 @@ SCRIPT = r"""
     CALENDLY_URL: '%CAL%',
     EMAIL: 'hello@techbuild.ai',      /* placeholder until the final inbox is confirmed */
     WHATSAPP_NUMBER: '1XXXXXXXXXX',   /* placeholder: digits only with country code */
-    SOURCE_LABEL: 'TechBuild.ai website'
+    SOURCE_LABEL: 'Techbuild.ai website'
   };
   /* Referral link: ?ref=<code> is kept and added to every contact link. */
   var KEY = 'techbuild_ref';
@@ -239,9 +239,9 @@ SCRIPT = r"""
   var lines = '\n\n---\nSource: ' + TECHBUILD.SOURCE_LABEL + (ref ? '\nReferral code: ' + ref : '');
   var cal = ref ? TECHBUILD.CALENDLY_URL + '?utm_source=website&utm_medium=referral&utm_content=' + encodeURIComponent(ref) : TECHBUILD.CALENDLY_URL;
   var wa = (/^\d{8,15}$/.test(TECHBUILD.WHATSAPP_NUMBER) ? 'https://wa.me/' + TECHBUILD.WHATSAPP_NUMBER : 'https://wa.me/') +
-    '?text=' + encodeURIComponent("Hi TechBuild.ai, I saw your website and I'd like to know more." + lines);
+    '?text=' + encodeURIComponent("Hi Techbuild.ai, I saw your website and I'd like to know more." + lines);
   var mail = 'mailto:' + TECHBUILD.EMAIL + '?subject=' + encodeURIComponent('Website inquiry' + (ref ? ' · ref ' + ref : '')) +
-    '&body=' + encodeURIComponent("Hi TechBuild.ai,\n\nI'd like to know more about..." + lines);
+    '&body=' + encodeURIComponent("Hi Techbuild.ai,\n\nI'd like to know more about..." + lines);
   document.querySelectorAll('[data-cal]').forEach(function (a) { a.href = cal; });
   document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa; });
   document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = mail; });
@@ -283,7 +283,7 @@ def header(current):
     return f"""<!-- HEADER (matches techbuild.ai) -->
 <header class="wrap">
   <nav>
-    <a href="{HOME}" class="logo" aria-label="TechBuild.ai home">techbuild<b>.</b></a>
+    <a href="{HOME}" class="logo" aria-label="Techbuild.ai home">techbuild<b>.</b></a>
     <div class="navlinks">
       <a href="{HOME}#agents">Our Agents</a>
       <a href="{GUIDE}">AI Field Guide</a>
@@ -292,7 +292,7 @@ def header(current):
   </nav>
 </header>
 <!-- PAGES BAR: links between the new pages -->
-<div class="pagesbar" aria-label="More from TechBuild.ai">
+<div class="pagesbar" aria-label="More from Techbuild.ai">
   <div class="wrap">
 {tabs}
   </div>
@@ -324,7 +324,7 @@ def footer():
   <div class="wrap">
     <a href="{HOME}" class="logo">techbuild<b>.</b></a>
     <div class="flinks">{links}</div>
-    <span>Custom AI agents &amp; automations for distributors, manufacturers &amp; the trades.</span>
+    <span>Techbuild.ai &middot; Your technical team &middot; Baltimore, MD</span>
   </div>
 </footer>
 <a href="index.html" class="preview">Preview<b>New pages for techbuild.ai</b></a>
@@ -432,8 +432,8 @@ ready = hero(
 </section>
 """ + cta("Want to hear it answer your calls?", "Book a 30-minute workflow call and we&rsquo;ll show you the system that fits your business, working live.")
 
-page("ready-made-systems.html", "Ready-made Systems | TechBuild.ai",
-     "Ready-made systems already in production: AI Receptionist and WhatsApp orders and bookings, set up for your business by TechBuild.ai.", ready)
+page("ready-made-systems.html", "Ready-made Systems | Techbuild.ai",
+     "Ready-made systems already in production: AI Receptionist and WhatsApp orders and bookings, set up for your business by Techbuild.ai.", ready)
 
 # ---------------------------------------------------------------- 2. AI assistant
 ai_visual = f"""    <div class="workflow-visual" aria-hidden="true">
@@ -496,7 +496,7 @@ ai = hero(
 </section>
 """ + cta("Stop losing the messages that come in after hours.", "Book a 30-minute workflow call and we&rsquo;ll show you the assistant answering a case like yours.")
 
-page("ai-assistant.html", "AI Assistant 24/7 | TechBuild.ai",
+page("ai-assistant.html", "AI Assistant 24/7 | Techbuild.ai",
      "An AI assistant that answers your customers 24/7 on WhatsApp, phone or email, and sends anything that commits your business to you for approval.", ai)
 
 # ---------------------------------------------------------------- 3. Custom systems
@@ -583,8 +583,8 @@ custom = hero(
 </section>
 """ + cta()
 
-page("custom-systems.html", "Custom Systems & Automations | TechBuild.ai",
-     "Custom web platforms, portals, apps, payments and automations built around how your team works, from TechBuild.ai.", custom)
+page("custom-systems.html", "Custom Systems & Automations | Techbuild.ai",
+     "Custom web platforms, portals, apps, payments and automations built around how your team works, from Techbuild.ai.", custom)
 
 # ---------------------------------------------------------------- 4. Industries
 ind_visual = """    <div class="chips" aria-label="Industries">
@@ -677,7 +677,7 @@ ind = hero(
 </section>
 """ + cta()
 
-page("industries.html", "Industries | TechBuild.ai",
+page("industries.html", "Industries | Techbuild.ai",
      "AI and software for specialty contractors, distributors, manufacturers, small businesses and nonprofit organizations.", ind)
 
 # ---------------------------------------------------------------- 5. Demos & work
@@ -765,8 +765,8 @@ demos = hero(
 </section>
 """ + cta()
 
-page("demos.html", "Demos & Work | TechBuild.ai",
-     "DoorWhiz, the DFH lead-time dashboard and a volunteer assistance network built and supported by the TechBuild.ai team.", demos)
+page("demos.html", "Demos & Work | Techbuild.ai",
+     "DoorWhiz, the DFH lead-time dashboard and a volunteer assistance network built and supported by the Techbuild.ai team.", demos)
 
 # ---------------------------------------------------------------- Option: simple home
 simple = f"""<!-- HERO -->
@@ -859,7 +859,7 @@ simple = f"""<!-- HERO -->
 </section>
 """ + cta()
 
-page("home-simple.html", "TechBuild.ai | Practical AI. Real business impact.",
+page("home-simple.html", "Techbuild.ai | Practical AI. Real business impact.",
      "AI agents, automations and custom software for construction and industry, small businesses and nonprofits.", simple)
 
 # ---------------------------------------------------------------- index (preview only)
@@ -879,7 +879,7 @@ index_body = f"""<section class="hero" style="padding-bottom:40px">
   <div class="wrap herogrid solo">
     <div>
       <p class="eyebrow">Preview &middot; new pages for techbuild.ai</p>
-      <h1>Five new pages. <em>Same TechBuild.ai.</em></h1>
+      <h1>Five new pages. <em>Same Techbuild.ai.</em></h1>
       <p class="lead">These pages extend techbuild.ai with more offers and industries. Each one is self-contained and follows the site&rsquo;s style, so it can be added to the site builder as its own page.</p>
     </div>
   </div>
@@ -896,6 +896,6 @@ index_body = f"""<section class="hero" style="padding-bottom:40px">
   </div>
 </section>
 """
-html = head("New pages preview | TechBuild.ai", "Preview of the new TechBuild.ai pages.") + header("index.html") + "<main>\n" + index_body + "</main>\n" + footer() + SCRIPT + "</body>\n</html>\n"
+html = head("New pages preview | Techbuild.ai", "Preview of the new Techbuild.ai pages.") + header("index.html") + "<main>\n" + index_body + "</main>\n" + footer() + SCRIPT + "</body>\n</html>\n"
 (ROOT / "index.html").write_text(html)
 print("built", [p[0] for p in PAGES] + ["home-simple.html", "index.html"])
